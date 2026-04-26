@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Աշխատանք․am — Աշխատանքի որոնում Հայաստանում</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@400;700;900&family=Noto+Sans+Armenian:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red: #D9251D;
+      --red-dark: #a81a14;
+      --blue: #003087;
+      --blue-light: #1a4db5;
+      --orange: #F26522;
+      --cream: #FAF7F2;
+      --dark: #111111;
+      --gray: #6B6B6B;
+      --light-gray: #F0EDE8;
+      --white: #ffffff;
+      --border: #E0DBD3;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans Armenian', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: var(--blue);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    }
+
+    .logo {
+      font-family: 'Noto Serif Armenian', serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--white);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo span {
+      color: var(--orange);
+    }
+
+    .logo-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--red);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    nav a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    nav a:hover {
+      color: white;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .btn-post {
+      background: var(--orange);
+      color: white !important;
+      border-radius: 8px !important;
+      font-weight: 600 !important;
+      padding: 9px 20px !important;
+      transition: background 0.2s !important;
+    }
+
+    .btn-post:hover {
+      background: #d4561a !important;
+      background: var(--red) !important;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 50%, #2563b0 100%);
+      padding: 80px 40px 100px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -10%;
+      width: 120%;
+      height: 200%;
+      background: radial-gradient(ellipse at 30% 40%, rgba(242,101,34,0.15) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 60%, rgba(217,37,29,0.1) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: rgba(255,255,255,0.9);
+      font-size: 13px;
+      padding: 6px 18px;
+      border-radius: 50px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(4px);
+      animation: fadeDown 0.6s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Noto Serif Armenian', serif;
+      font-size: clamp(32px, 5vw, 58px);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      animation: fadeDown 0.6s 0.1s ease both;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--orange);
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 40px;
+      font-weight: 300;
+      animation: fadeDown 0.6s 0.2s ease both;
+    }
+
+    /* Search box */
+    .search-box {
+      background: white;
+      border-radius: 16px;
+      padding: 8px;
+      display: flex;
+      gap: 8px;
+      max-width: 720px;
+      margin: 0 auto 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+
+    .search-field {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 16px;
+      background: #F8F6F2;
+      border-radius: 10px;
+    }
+
+    .search-field svg {
+      color: var(--gray);
+      flex-shrink: 0;
+    }
+
+    .search-field input {
+      border: none;
+      background: transparent;
+      font-size: 15px;
+      font-family: 'Noto Sans Armenian', sans-serif;
+      width: 100%;
+      padding: 14px 0;
+      outline: none;
+      color: var(--dark);
+    }
+
+    .search-field input::placeholder { color: #aaa; }
+
+    .search-divider {
+      width: 1px;
+      background: var(--border);
+      margin: 8px 0;
+    }
+
+    .search-btn {
+      background: var(--red);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 0 28px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: 'Noto Sans Armenian', sans-serif;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+
+    .search-btn:hover { background: var(--red-dark); transform: scale(1.02); }
+
+    .hero-tags {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+
+    .hero-tag {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.85);
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .hero-tag:hover {
+      background: rgba(255,255,255,0.22);
+      color: white;
+    }
+
+    /* ===== STATS ===== */
+    .stats-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 40px;
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Noto Serif Armenian', serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--blue);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--gray);
+      margin-top: 2px;
+    }
+
+    /* ===== CATEGORIES ===== */
+    .section {
+      padding: 60px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-family: 'Noto Serif Armenian', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .section-link {
+      font-size: 14px;
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .section-link:hover { text-decoration: underline; }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .category-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 18px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: block;
+    }
+
+    .category-card:hover {
+      border-color: var(--blue);
+      box-shadow: 0 4px 20px rgba(0,48,135,0.1);
+      transform: translateY(-2px);
+    }
+
+    .cat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .cat-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+
+    .cat-count {
+      font-size: 12px;
+      color: var(--gray);
+    }
+
+    /* ===== JOB LISTINGS ===== */
+    .jobs-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px 60px;
+    }
+
+    /* Filters */
+    .filters {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      height: fit-content;
+      position: sticky;
+      top: 80px;
+    }
+
+    .filter-title {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 20px;
+      color: var(--dark);
+    }
+
+    .filter-group {
+      margin-bottom: 24px;
+    }
+
+    .filter-group-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gray);
+      margin-bottom: 12px;
+    }
+
+    .filter-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--dark);
+    }
+
+    .filter-option input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    .filter-count {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--gray);
+      background: var(--light-gray);
+      padding: 2px 8px;
+      border-radius: 50px;
+    }
+
+    /* Job cards */
+    .jobs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .jobs-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .jobs-count {
+      font-size: 15px;
+      color: var(--gray);
+    }
+
+    .jobs-sort {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--gray);
+    }
+
+    .jobs-sort select {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 14px;
+      font-family: 'Noto Sans Armenian', sans-serif;
+      background: white;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .job-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: flex;
+      gap: 18px;
+      transition: all 0.2s;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .job-card:hover {
+      border-color: var(--blue);
+      box-shadow: 0 6px 30px rgba(0,48,135,0.08);
+      transform: translateY(-1px);
+    }
+
+    .job-card.featured {
+      border-color: var(--orange);
+      background: linear-gradient(135deg, #fff 0%, #fffaf6 100%);
+    }
+
+    .company-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--light-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .job-info { flex: 1; min-width: 0; }
+
+    .job-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .job-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .job-salary {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--blue);
+      white-space: nowrap;
+    }
+
+    .job-company {
+      font-size: 14px;
+      color: var(--gray);
+      margin-bottom: 12px;
+    }
+
+    .job-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .job-tag {
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-weight: 500;
+    }
+
+    .tag-location { background: #EEF2FF; color: #3730A3; }
+    .tag-type { background: #F0FDF4; color: #166534; }
+    .tag-exp { background: #FFF7ED; color: #9A3412; }
+    .tag-new { background: var(--red); color: white; }
+    .tag-featured { background: var(--orange); color: white; }
+
+    .job-date {
+      font-size: 12px;
+      color: #aaa;
+      margin-top: 10px;
+    }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 100%);
+      margin: 0 40px 60px;
+      border-radius: 24px;
+      padding: 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 20% 50%, rgba(242,101,34,0.2) 0%, transparent 60%);
+    }
+
+    .cta-section h2 {
+      font-family: 'Noto Serif Armenian', serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: white;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .cta-section p {
+      color: rgba(255,255,255,0.75);
+      font-size: 16px;
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      position: relative;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 32px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: 'Noto Sans Armenian', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary:hover { background: #d4561a; transform: scale(1.03); }
+
+    .btn-outline {
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-radius: 10px;
+      padding: 14px 32px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: 'Noto Sans Armenian', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.6);
+      padding: 48px 40px 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto 40px;
+    }
+
+    .footer-brand {
+      font-family: 'Noto Serif Armenian', serif;
+      font-size: 20px;
+      font-weight: 900;
+      color: white;
+      margin-bottom: 12px;
+    }
+
+    .footer-desc {
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .footer-col h4 {
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .footer-col a {
+      display: block;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      font-size: 14px;
+      margin-bottom: 10px;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: white; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px;
+      text-align: center;
+      font-size: 13px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      header { padding: 0 20px; }
+      nav { display: none; }
+      .hero { padding: 50px 20px 70px; }
+      .search-box { flex-direction: column; }
+      .search-divider { display: none; }
+      .stats-bar { gap: 30px; padding: 20px; flex-wrap: wrap; }
+      .jobs-layout { grid-template-columns: 1fr; padding: 0 20px 40px; }
+      .filters { display: none; }
+      .section { padding: 40px 20px; }
+      .cta-section { margin: 0 20px 40px; padding: 40px 24px; }
+      .cta-buttons { flex-direction: column; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      footer { padding: 40px 20px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <a href="#" class="logo">
+      Աշխատանք<span>.am</span>
+    </a>
+    <nav>
+      <a href="#">Հայտարարություններ</a>
+      <a href="#">Ընկերություններ</a>
+      <a href="#">Ռեզյումե</a>
+      <a href="#">Մուտք</a>
+      <a href="#" class="btn-post">+ Տեղադրել հայտ</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">🇦🇲 Հայաստանի #1 աշխատանքի կայք</div>
+    <h1>Գտի՛ր քո <em>երազանքի</em><br />աշխատանքը</h1>
+    <p>Ավելի քան 2,000+ հայտարարություն Հայաստանի լավագույն ընկերություններից</p>
+
+    <div class="search-box">
+      <div class="search-field">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Մասնագիտություն, հիմնաբառ..." />
+      </div>
+      <div class="search-divider"></div>
+      <div class="search-field">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+        <input type="text" placeholder="Քաղաք, շրջան..." />
+      </div>
+      <button class="search-btn">Որոնել</button>
+    </div>
+
+    <div class="hero-tags">
+      <a href="#" class="hero-tag">💻 IT / Տեխնոլոգիա</a>
+      <a href="#" class="hero-tag">📊 Մարկետինգ</a>
+      <a href="#" class="hero-tag">🏦 Ֆինանսներ</a>
+      <a href="#" class="hero-tag">🎓 Կրթություն</a>
+      <a href="#" class="hero-tag">🏥 Բժշկություն</a>
+      <a href="#" class="hero-tag">🏗️ Շինարարություն</a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat">
+      <span class="stat-num">2,450+</span>
+      <div class="stat-label">Ակտիվ հայտ</div>
+    </div>
+    <div class="stat">
+      <span class="stat-num">850+</span>
+      <div class="stat-label">Ընկերություն</div>
+    </div>
+    <div class="stat">
+      <span class="stat-num">12,000+</span>
+      <div class="stat-label">Գրանցված օգտատեր</div>
+    </div>
+    <div class="stat">
+      <span class="stat-num">340+</span>
+      <div class="stat-label">Այս շաբաթ ավելացված</div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">Ոլորտներ</h2>
+      <a href="#" class="section-link">Բոլոր ոլորտները →</a>
+    </div>
+    <div class="categories-grid">
+      <a href="#" class="category-card">
+        <div class="cat-icon" style="background:#EEF2FF">💻</div>
+        <div class="cat-name">IT / Ծրագրավորում</div>
+        <div class="cat-count">420 հայտ</div>
+      </a>
+      <a href="#" class="category-card">
+        <div class="cat-icon" style="background:#FFF7ED">📊</div>
+        <div class="cat-name">Մարկետինգ</div>
+        <div class="cat-count">185 հայտ</div>
+      </a>
+      <a href="#" class="category-card">
+        <div class="cat-icon" style="background:#F0FDF4">🏦</div>
+        <div class="cat-name">Ֆինանսներ</div>
+        <div class="cat-count">142 հայտ</div>
+      </a>
+      <a href="#" class="category-card">
+        <div class="cat-icon" style="background:#FFF1F2">🏥</div>
+        <div class="cat-name">Բժշկություն</div>
+        <div class="cat-count">210 հայտ</div>
+      </a>
+      <a href="#" class="category-card">
+        <div class="cat-icon" style="background:#F5F3FF">🎓</div>
+        <div class="cat-name">Կրթություն</div>
+        <div class="cat-count">98 հայտ</div>
+      </a>
+      <a href="#" class="category-card">
+        <div class="cat-icon" style="background:#ECFDF5">⚖️</div>
+        <div class="cat-name">Իրավաբանություն</div>
+        <div class="cat-count">64 հայտ</div>
+      </a>
+      <a href="#" class="category-card">
+        <div class="cat-icon" style="background:#FEF9C3">🎨</div>
+        <div class="cat-name">Դիզայն</div>
+        <div class="cat-count">77 հայտ</div>
+      </a>
+      <a href="#" class="category-card">
+        <div class="cat-icon" style="background:#F0F9FF">🏗️</div>
+        <div class="cat-name">Շինարարություն</div>
+        <div class="cat-count">156 հայտ</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- JOB LISTINGS -->
+  <div class="jobs-layout">
+
+    <!-- Filters -->
+    <aside class="filters">
+      <div class="filter-title">Ֆիլտրեր</div>
+
+      <div class="filter-group">
+        <div class="filter-group-label">Աշխատանքի տեսակ</div>
+        <label class="filter-option"><input type="checkbox" checked /> Լրիվ դրույք <span class="filter-count">1,240</span></label>
+        <label class="filter-option"><input type="checkbox" /> Կես դրույք <span class="filter-count">320</span></label>
+        <label class="filter-option"><input type="checkbox" /> Հեռավար <span class="filter-count">580</span></label>
+        <label class="filter-option"><input type="checkbox" /> Ֆրիլանս <span class="filter-count">210</span></label>
+        <label class="filter-option"><input type="checkbox" /> Պրակտիկա <span class="filter-count">95</span></label>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-label">Փորձ</div>
+        <label class="filter-option"><input type="checkbox" /> Առանց փորձի <span class="filter-count">280</span></label>
+        <label class="filter-option"><input type="checkbox" checked /> 1–3 տարի <span class="filter-count">640</span></label>
+        <label class="filter-option"><input type="checkbox" /> 3–5 տարի <span class="filter-count">420</span></label>
+        <label class="filter-option"><input type="checkbox" /> 5+ տարի <span class="filter-count">310</span></label>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-label">Քաղաք</div>
+        <label class="filter-option"><input type="checkbox" checked /> Երևան <span class="filter-count">1,850</span></label>
+        <label class="filter-option"><input type="checkbox" /> Գյումրի <span class="filter-count">180</span></label>
+        <label class="filter-option"><input type="checkbox" /> Վանաձոր <span class="filter-count">120</span></label>
+        <label class="filter-option"><input type="checkbox" /> Այլ <span class="filter-count">300</span></label>
+      </div>
+    </aside>
+
+    <!-- Jobs -->
+    <div>
+      <div class="jobs-header">
+        <span class="jobs-count">2,450 հայտ գտնվեց</span>
+        <div class="jobs-sort">
+          Դասավորել՝
+          <select>
+            <option>Վերջինները</option>
+            <option>Աշխատավարձ ↑</option>
+            <option>Աշխատավարձ ↓</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="jobs-list">
+
+        <a href="#" class="job-card featured">
+          <div class="company-logo">🏢</div>
+          <div class="job-info">
+            <div class="job-top">
+              <div class="job-title">Senior React Developer</div>
+              <div class="job-salary">$2,500–3,500/ամ</div>
+            </div>
+            <div class="job-company">Krisp AI · Երևան</div>
+            <div class="job-tags">
+              <span class="job-tag tag-location">📍 Երևան</span>
+              <span class="job-tag tag-type">Լրիվ դրույք</span>
+              <span class="job-tag tag-exp">3+ տարի</span>
+              <span class="job-tag tag-featured">⭐ Ֆիչ</span>
+            </div>
+            <div class="job-date">Ավելացվել է 2 ժամ առաջ</div>
+          </div>
+        </a>
+
+        <a href="#" class="job-card">
+          <div class="company-logo">📱</div>
+          <div class="job-info">
+            <div class="job-top">
+              <div class="job-title">Product Manager</div>
+              <div class="job-salary">$1,800–2,500/ամ</div>
+            </div>
+            <div class="job-company">PicsArt · Երևան</div>
+            <div class="job-tags">
+              <span class="job-tag tag-location">📍 Երևան</span>
+              <span class="job-tag tag-type">Լրիվ դրույք</span>
+              <span class="job-tag tag-exp">2+ տարի</span>
+              <span class="job-tag tag-new">Նոր</span>
+            </div>
+            <div class="job-date">Ավելացվել է 5 ժամ առաջ</div>
+          </div>
+        </a>
+
+        <a href="#" class="job-card">
+          <div class="company-logo">🎨</div>
+          <div class="job-info">
+            <div class="job-top">
+              <div class="job-title">UI/UX Designer</div>
+              <div class="job-salary">$1,200–1,800/ամ</div>
+            </div>
+            <div class="job-company">FAST · Երևան / Հեռավար</div>
+            <div class="job-tags">
+              <span class="job-tag tag-location">🌐 Հեռավար</span>
+              <span class="job-tag tag-type">Լրիվ դրույք</span>
+              <span class="job-tag tag-exp">1+ տարի</span>
+            </div>
+            <div class="job-date">Ավելացվել է 1 օր առաջ</div>
+          </div>
+        </a>
+
+        <a href="#" class="job-card">
+          <div class="company-logo">🏦</div>
+          <div class="job-info">
+            <div class="job-top">
+              <div class="job-title">Ֆինանսական վերլուծաբան</div>
+              <div class="job-salary">450,000–650,000 ֏/ամ</div>
+            </div>
+            <div class="job-company">Ameriabank · Երևան</div>
+            <div class="job-tags">
+              <span class="job-tag tag-location">📍 Երևան</span>
+              <span class="job-tag tag-type">Լրիվ դրույք</span>
+              <span class="job-tag tag-exp">2+ տարի</span>
+            </div>
+            <div class="job-date">Ավելացվել է 2 օր առաջ</div>
+          </div>
+        </a>
+
+        <a href="#" class="job-card">
+          <div class="company-logo">📦</div>
+          <div class="job-info">
+            <div class="job-top">
+              <div class="job-title">Մարքեթինգի մասնագետ</div>
+              <div class="job-salary">300,000–450,000 ֏/ամ</div>
+            </div>
+            <div class="job-company">SoftConstruct · Երևան</div>
+            <div class="job-tags">
+              <span class="job-tag tag-location">📍 Երևան</span>
+              <span class="job-tag tag-type">Լրիվ դրույք</span>
+              <span class="job-tag tag-exp">Առանց փորձի</span>
+              <span class="job-tag tag-new">Նոր</span>
+            </div>
+            <div class="job-date">Ավելացվել է 3 օր առաջ</div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <h2>Ունե՞ք բաց թափուր աշխատատեղ</h2>
+    <p>Ձեր հայտարարությունը կտեսնեն հազարավոր մասնագետներ Հայաստանից</p>
+    <div class="cta-buttons">
+      <button class="btn-primary">Տեղադրել հայտ</button>
+      <button class="btn-outline">Ծանոթանալ սակագներին</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Աշխատանք.am</div>
+        <p class="footer-desc">Հայաստանի առաջատար աշխատանքի որոնման հարթակ։ Կապ ենք հաստատում լավագույն մասնագետների և ընկերությունների միջև։</p>
+      </div>
+      <div class="footer-col">
+        <h4>Հայտարարություններ</h4>
+        <a href="#">IT / Տեխ</a>
+        <a href="#">Մարկետինգ</a>
+        <a href="#">Ֆինանսներ</a>
+        <a href="#">Բժշկություն</a>
+      </div>
+      <div class="footer-col">
+        <h4>Ընկերությունների</h4>
+        <a href="#">Տեղադրել հայտ</a>
+        <a href="#">Ռեզյումե բազա</a>
+        <a href="#">Սակագներ</a>
+        <a href="#">Կապ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Մեր մասին</h4>
+        <a href="#">Մեր մասին</a>
+        <a href="#">Բլոգ</a>
+        <a href="#">Գաղտնիություն</a>
+        <a href="#">Պայմաններ</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2024 Աշխատանք.am — Բոլոր իրավունքները պաշտպանված են
+    </div>
+  </footer>
+
+</body>
+</html>
